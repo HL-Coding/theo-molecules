@@ -27,4 +27,4 @@ When a new version is ready (for example, with more molecules), upload the new
 files over the old ones on GitHub. Then open the app once while online, close it
 fully, and open it again to see the changes.
 (Technical note: sw.js holds the cache name. Each new version changes
-'molecule-cards-v4' to the next number so tablets refresh everything.)
+'molecule-cards-v5' to the next number so tablets refresh everything.)
