@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theo's Molecules</title>
+<meta name="theme-color" content="#15171a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:'Lexend';font-weight:500;font-style:normal;font-display:swap;src:url(lexend-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-weight:700;font-style:normal;font-display:swap;src:url(lexend-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:400;font-style:normal;font-display:swap;src:url(source-sans-3-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:600;font-style:normal;font-display:swap;src:url(source-sans-3-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:400;font-style:normal;font-display:swap;src:url(source-sans-3-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:'Source Sans 3';font-weight:600;font-style:normal;font-display:swap;src:url(source-sans-3-greek-600-normal.woff2) format('woff2');unicode-range:U+0370-03FF}
+sub{font-size:.75em;line-height:0}
+</style>
+<style>
+/* VOICE everyday, learning at the kitchen table
+   IDEA the instruction cards that come in a ball-and-stick model kit
+   PICTURE a large rotatable ball-and-stick model on every card, in the kit's own colours
+   COLOUR white ground, kit atom colours lead; grey bonds; one red accent
+   TYPE Lexend display + Source Sans 3 text
+   LAYOUT wide: model and build steps left, the three fact sections right; narrow: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceeef);--mute:light-dark(#5d6268,#a3a9b0);--panel:light-dark(#f3f3f0,#1c1f24);--rule:light-dark(#dcdcd6,#2e333a);--acc:light-dark(#c8102e,#ff5a6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--rule)}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{max-width:66ch;margin:.6em 0 0;color:var(--mute)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+@media(min-width:740px){.key{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.k{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 12px}
+.ball{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset -4px -5px 8px rgba(0,0,0,.3)}
+.k b{display:block;font-family:Lexend,sans-serif;font-weight:500}
+.k span{font-size:14px;color:var(--mute)}
+.stick{flex:none;width:34px;height:8px;border-radius:4px;background:#e9e9e4;border:1px solid #b4b4ad}
+.long{background:#9a9a94;border-color:#77776f;width:40px}
+.idx{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.idx a{text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:8px 13px;min-height:44px;display:flex;align-items:center;gap:6px;font-size:15px}
+.idx a:hover,.idx a:focus-visible{border-color:var(--ink);outline:none}
+.idx small{color:var(--mute)}
+.idx .g{flex-basis:100%;font-size:14px;color:var(--mute);margin-top:6px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Theo's Molecules</h1>
+  <p>Twenty molecules behind familiar substances, to build with your kit. Each card has the parts and steps, a 3D model to check against (drag it to turn it), and three sections: where you meet it, how it's made, and what it's like.</p>
+  <div class="key">
+    <div class="k"><i class="ball" style="background:#f2f2f0"></i><div><b>Hydrogen, H</b><span>white · 1 hole</span></div></div>
+    <div class="k"><i class="ball" style="background:#3a3a3a"></i><div><b>Carbon, C</b><span>black · 4 holes</span></div></div>
+    <div class="k"><i class="ball" style="background:#e0313a"></i><div><b>Oxygen, O</b><span>red · 2 holes</span></div></div>
+    <div class="k"><i class="ball" style="background:#62aee8"></i><div><b>Nitrogen, N</b><span>light blue · 3 holes</span></div></div>
+    <div class="k"><i class="ball" style="background:#3fae49"></i><div><b>Chlorine, Cl</b><span>green · 1 hole</span></div></div>
+    <div class="k"><i class="ball" style="background:#f2c81f"></i><div><b>Sulfur, S</b><span>yellow · 6 holes</span></div></div>
+    <div class="k"><i class="stick"></i><div><b>Middle bond</b><span>white, 27 mm · single</span></div></div>
+    <div class="k"><i class="stick long"></i><div><b>Long bond</b><span>grey, 43 mm · 2 = double, 3 = triple</span></div></div>
+  </div>
+  <p class="note">The parts lists match your kit card. Every molecule here fits within its stock: the biggest needs 12 hydrogens, 8 carbons, 7 oxygens, 4 nitrogens, 24 middle bonds and 8 long bonds. The short and V-bonds are for a compact "scale" style where the atoms almost touch. These cards use middle and long bonds, which make the shapes easier to see.</p>
+  <nav class="idx" id="idx" aria-label="Molecules"></nav>
+</div></header>
+
+<style>
+.why{border-bottom:1px solid var(--rule);background:var(--panel)}
+.why h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+.wg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.why p{margin:0 0 12px;max-width:62ch;font-size:17px}
+.why h3{font-size:20px;margin:18px 0 8px}
+.why svg{width:100%;max-width:420px;display:block;margin:0 auto}
+.why .ring{fill:none;stroke:var(--mute);stroke-width:2}
+.why .e{fill:var(--ink)}
+.why .gap2{fill:var(--bg);stroke:var(--acc);stroke-width:3;stroke-dasharray:5 4}
+.why .nuc{fill:#fff;font:700 22px Lexend,sans-serif}
+.why .lab{fill:var(--acc);font:600 16px "Source Sans 3",sans-serif}
+.why .cap{fill:var(--mute);font:15px "Source Sans 3",sans-serif}
+.why .lead{stroke:var(--acc);stroke-width:2}
+.why table{background:var(--bg);border-radius:12px;overflow:hidden;max-width:560px}
+.why th,.why td{padding:8px 12px}
+.why thead th{color:var(--ink);font-weight:600;font-size:15px;width:auto}
+.why td{text-align:center}.why td:first-child,.why th:first-child{text-align:left}
+@media(max-width:760px){.wg{grid-template-columns:minmax(0,1fr)}.why svg{max-width:340px}}
+</style>
+<section class="band why" id="why-atoms-join"><div class="wrap">
+  <h2>Why atoms join together</h2>
+  <div class="wg">
+    <div>
+      <p>Everything is made of atoms. Each atom has a tiny centre called the nucleus, and even tinier <b>electrons</b> zooming around it in layers called <b>shells</b>.</p>
+      <p>Atoms are most stable (calm and settled) when their outside shell is full. The first shell is small: just <b>2</b> electrons fill it. For most of the atoms in your kit, a full outside shell holds <b>8</b> electrons. Chemists call this the "rule of eight".</p>
+      <p>Most atoms don't have a full outside shell on their own, so they <b>share</b>. Two atoms each put one electron in the space between them, and both of them get to count the pair. That shared pair is a <b>bond</b>, and in your kit, a bond is a stick.</p>
+      <p>The <b>holes</b> in each kit atom show how many empty spaces its outside shell has, ready for other atoms' electrons to fill. Oxygen has 6 electrons in its outside shell and wants 8, so it has 2 spaces, and 2 holes.</p>
+    </div>
+    <div><svg viewBox="0 0 400 300" role="img" aria-label="An oxygen atom: 2 electrons in the inner shell, 6 in the outer shell, and 2 empty spaces">
+<circle cx="170" cy="150" r="52" class="ring"/><circle cx="170" cy="150" r="105" class="ring"/>
+<circle cx="170" cy="150" r="26" fill="#e0313a"/><text x="170" y="158" text-anchor="middle" class="nuc">O</text>
+<circle cx="170.0" cy="202.0" r="7" class="e"/><circle cx="170.0" cy="98.0" r="7" class="e"/><circle cx="170.0" cy="45.0" r="7" class="e"/><circle cx="244.2" cy="75.8" r="9" class="gap2"/><circle cx="275.0" cy="150.0" r="9" class="gap2"/><circle cx="244.2" cy="224.2" r="7" class="e"/><circle cx="170.0" cy="255.0" r="7" class="e"/><circle cx="95.8" cy="224.2" r="7" class="e"/><circle cx="65.0" cy="150.0" r="7" class="e"/><circle cx="95.8" cy="75.8" r="7" class="e"/>
+<path d="M290 62 L262 80" class="lead"/><path d="M300 86 L281 136" class="lead"/><text x="296" y="58" class="lab">2 empty spaces</text><text x="296" y="78" class="lab">= 2 holes</text>
+<text x="170" y="290" text-anchor="middle" class="cap">Oxygen: 2 + 6 electrons</text>
+</svg></div>
+  </div>
+  <h3>Count the spaces</h3>
+  <div class="scroll"><table><thead><tr><th>Atom</th><th>Electrons in outside shell</th><th>Full shell</th><th>Spaces = holes</th></tr></thead><tbody>
+    <tr><td>Hydrogen</td><td>1</td><td>2</td><td><b>1</b></td></tr>
+    <tr><td>Carbon</td><td>4</td><td>8</td><td><b>4</b></td></tr>
+    <tr><td>Nitrogen</td><td>5</td><td>8</td><td><b>3</b></td></tr>
+    <tr><td>Oxygen</td><td>6</td><td>8</td><td><b>2</b></td></tr>
+    <tr><td>Fluorine and chlorine</td><td>7</td><td>8</td><td><b>1</b></td></tr>
+  </tbody></table></div>
+  <h3>Double and triple bonds</h3>
+  <p>Sometimes two atoms share two pairs of electrons. That's a double bond, made with two long sticks. Sharing three pairs makes a triple bond, with three sticks.</p>
+  <h3>The rule-breakers</h3>
+  <p>Bigger atoms such as sulfur, phosphorus, bromine and iodine can sometimes share more than 8 electrons, so your kit gives them extra holes. Boron is the opposite: it is often happy with just 6, so it usually uses only 3 of its holes. Atoms like helium and neon already have full shells, so they hardly ever join anything.</p>
+</div></section>
+
+<style>
+.card{border-bottom:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;grid-column:1/-1}
+.head h2{font-size:clamp(30px,4vw,44px)}
+.fm{font-family:Lexend,sans-serif;font-size:clamp(22px,3vw,30px);color:var(--acc);font-weight:500}
+.lvl{font-size:14px;color:var(--mute);margin-left:auto;white-space:nowrap}
+.lede{grid-column:1/-1;margin:-6px 0 0;font-size:17px;max-width:70ch}
+.fig{position:relative;aspect-ratio:1/1;max-height:520px;background:radial-gradient(circle at 50% 40%,var(--panel),var(--bg) 75%);border-radius:18px;border:1px solid var(--rule);margin-bottom:20px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.fig canvas:active{cursor:grabbing}
+.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+h3{font-size:18px;margin:0 0 8px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.parts li{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:10px;padding:6px 12px 6px 8px;font-size:15px}
+.parts .ball{width:22px;height:22px}
+.parts .stick{width:24px}
+.parts b{font-family:Lexend,sans-serif;font-weight:500}
+ol.steps{margin:0 0 16px;padding-left:1.4em}
+ol.steps li{margin-bottom:6px}
+.labnote{background:var(--panel);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:16px}
+.check{background:var(--panel);border-left:3px solid var(--acc);padding:10px 14px;border-radius:0 10px 10px 0}
+.sec{margin-bottom:22px}
+.sec p{margin:0}
+table{border-collapse:collapse;width:100%;margin-bottom:10px}
+th,td{text-align:left;padding:7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);width:40%;padding-right:12px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.fig{max-height:400px}.lvl{margin-left:0}}
+</style>
+<main id="cards"></main>
+
+<style>
+.soon{border-bottom:1px solid var(--rule)}
+.soon .box{background:var(--panel);border-radius:16px;padding:20px 22px;max-width:70ch;border-left:4px solid var(--acc)}
+.soon h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.soon p{margin:0}
+</style>
+<section class="band soon" id="coming-next"><div class="wrap"><div class="box">
+  <h2>More molecules coming</h2>
+  <p>A future version will add more molecules to make and explore, including ones that use your kit's phosphorus, fluorine, bromine, iodine and boron atoms.</p>
+</div></div></section>
+
+<style>
+.pt{border-bottom:1px solid var(--rule)}
+.pt h2{font-size:clamp(30px,4vw,44px)}
+.pt .intro{max-width:70ch;margin:.6em 0 18px}
+.ptwrap{overflow-x:auto;padding-bottom:6px}
+.ptg{display:grid;grid-template-columns:repeat(18,minmax(60px,1fr));gap:3px;min-width:1120px}
+.el{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1/1.12;padding-top:6px;border-radius:6px;background:var(--panel);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-family:Lexend,sans-serif;line-height:1;border:1px solid transparent}
+.el b{font-size:17px;font-weight:600}
+.el em{font-style:normal;font-size:10px;font-family:"Source Sans 3",sans-serif;max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.el u{text-decoration:none;font-size:11px;font-family:"Source Sans 3",sans-serif;opacity:.85;margin-top:1px}
+.el em.ln{font-size:8.6px;letter-spacing:-.01em}
+.ptfn{font-size:15px;color:var(--mute);margin:10px 0 0;max-width:80ch}
+.howto{display:flex;align-items:center;gap:14px;margin:0 0 14px;flex-wrap:wrap}
+.howto .el{width:84px;cursor:default}
+.howto .el b{font-size:22px}.howto .el em{font-size:11px}.howto .el u{font-size:11px}.howto .el i{font-size:11px}
+.howto ul{margin:0;padding-left:18px;font-size:15px}
+.el i{font-style:normal;font-size:11px;position:absolute;top:3px;left:4px;opacity:.75;font-family:"Source Sans 3",sans-serif}
+.el.kit{color:var(--kt);background:var(--kc);box-shadow:inset -3px -4px 6px rgba(0,0,0,.18);border-color:rgba(0,0,0,.25)}
+.el.used::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:currentColor}
+.el:focus-visible,.el[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:1px;z-index:1}
+.el.ph{cursor:default;background:none;border:1px dashed var(--rule);font-size:11px}
+.gap{grid-column:1/-1;height:8px}
+.ptkey{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;font-size:15px;color:var(--mute)}
+.ptkey span{display:flex;align-items:center;gap:6px}
+.sw{width:18px;height:18px;border-radius:4px;background:var(--panel);border:1px solid var(--rule);display:inline-block;position:relative}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ink);display:inline-block}
+.ptd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-top:20px;background:var(--panel);border-radius:16px;padding:18px}
+.big{width:96px;height:96px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Lexend,sans-serif;background:var(--bg);border:1px solid var(--rule)}
+.big b{font-size:38px;font-weight:700;line-height:1}.big i{font-style:normal;font-size:14px;opacity:.8}
+.ptd h3{font-size:22px;margin-bottom:6px}
+.ptd p{margin:0 0 8px}
+.ptd ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ptd ul a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}
+.ptd dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:8px 0}
+.ptd dt{color:var(--mute)}.ptd dd{margin:0}
+@media(max-width:600px){.ptd{grid-template-columns:minmax(0,1fr)}.big{width:80px;height:80px}}
+</style>
+<section class="band pt" id="periodic-table"><div class="wrap">
+  <h2>The periodic table</h2>
+  <p class="intro">All 118 known elements. The ones your kit includes are filled in their kit colours. A dot marks the six elements used in the 20 cards. The other five are waiting for molecules in a future version. Tap any element for details. To see the whole table at once, turn your tablet sideways. You can also swipe the table left and right.</p>
+  <div class="howto"><div class="el kit" style="--kc:#3a3a3a;--kt:#fff" aria-hidden="true"><i>6</i><b>C</b><em>Carbon</em><u>12.0</u></div><ul><li>Top left: <b>atomic number</b>, the number of protons (and electrons) in the atom</li><li>Middle: the <b>symbol</b> and <b>name</b></li><li>Bottom: the <b>atomic mass</b>, how heavy the atom is (a hydrogen atom is about 1)</li></ul></div>
+  <div class="ptwrap"><div class="ptg" id="ptg" role="group" aria-label="Periodic table"></div></div>
+  <p class="ptfn">* The elements numbered 57–71 (the lanthanides) and 89–103 (the actinides) belong in those two gaps. They are shown in the two rows underneath so the table isn't too wide.</p>
+  <p class="ptfn">Masses in [square brackets] are for radioactive elements that have no fixed atomic mass. The number shows the mass of their longest-lasting form.</p>
+  <div class="ptkey" id="ptkey"></div>
+  <div class="ptd" id="ptd" aria-live="polite"></div>
+</div></section>
+
+<style>
+.foot{font-size:14px;color:var(--mute)}
+.foot p{max-width:72ch;margin:0 0 .7em}
+.foot a{color:inherit}
+.foot li a{display:inline-block;padding:12px 0}
+.foot li{margin:0}
+.foot ul{margin:.3em 0 0;padding-left:1.2em;columns:2 280px}
+</style>
+<footer class="band foot"><div class="wrap">
+  <p><b>Version 1</b> · 20 molecules, the periodic table, and why atoms join together.</p>
+  <p>Melting and boiling points are at normal atmospheric pressure. Where sources disagree slightly, the card says "about". Kit holes are set in fixed positions, so models with flat rings or a central sulfur will be close to the real shape but not exact. That's why the long bonds bend.</p>
+  <p>Ball-and-stick models simplify real bonding. In benzene-style rings, such as paracetamol's, the electrons are actually shared evenly around the ring rather than sitting in alternate double bonds.</p>
+  <p>Main sources (links need an internet connection):</p>
+  <ul>
+    <li><a href="https://www.acs.org/molecule-of-the-week.html">American Chemical Society, Molecule of the Week</a></li>
+    <li><a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem (US National Library of Medicine)</a></li>
+    <li><a href="https://www.gov.uk/government/publications/hydrogen-peroxide-properties-incident-management-and-toxicology">UK Health Security Agency, hydrogen peroxide</a></li>
+    <li><a href="https://afdc.energy.gov/fuels/propane_production.html">US Department of Energy, propane production</a></li>
+    <li><a href="https://encyclopedia.airliquide.com/">Air Liquide gas encyclopedia</a></li>
+    <li>Wikipedia chemical data tables, cross-checked</li>
+  </ul>
+</div></footer>
+
+<script>
+{
+const GEO={"water":{"a":[["O",0.0,-0.398,0.0],["H",0.763,0.199,0.0],["H",-0.763,0.199,0.0]],"b":[[0,1,1],[0,2,1]]},"oxygen":{"a":[["O",-0.57,0.0,0.0],["O",0.57,0.0,0.0]],"b":[[0,1,2]]},"nitrogen":{"a":[["N",-0.73,0.0,0.0],["N",0.73,0.0,0.0]],"b":[[0,1,3]]},"hcl":{"a":[["Cl",-0.683,0.0,0.0],["H",0.683,0.0,0.0]],"b":[[0,1,1]]},"co2":{"a":[["O",-1.405,0.0,0.0],["C",-0.0,-0.0,0.0],["O",1.405,0.0,0.0]],"b":[[0,1,2],[1,2,2]]},"methane":{"a":[["C",0.0,-0.0,-0.0],["H",1.012,-0.324,0.252],["H",-0.672,-0.224,0.832],["H",-0.001,1.076,-0.19],["H",-0.339,-0.528,-0.894]],"b":[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},"ammonia":{"a":[["N",-0.0,0.0,-0.296],["H",0.868,0.359,0.099],["H",-0.745,0.572,0.099],["H",-0.123,-0.932,0.099]],"b":[[0,1,1],[0,2,1],[0,3,1]]},"ethene":{"a":[["C",-0.668,0.0,-0.0],["C",0.668,-0.0,-0.0],["H",-1.228,0.93,-0.0],["H",-1.228,-0.93,0.0],["H",1.228,-0.93,-0.0],["H",1.228,0.93,0.0]],"b":[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},"ethanol":{"a":[["C",-0.89,-0.159,-0.006],["C",0.468,0.511,0.006],["O",1.459,-0.393,-0.461],["H",-1.668,0.529,0.335],["H",-1.14,-0.504,-1.015],["H",-0.892,-1.042,0.641],["H",0.737,0.835,1.016],["H",0.469,1.387,-0.649],["H",1.457,-1.163,0.133]],"b":[[0,1,1],[1,2,1],[0,3,1],[0,4,1],[0,5,1],[1,6,1],[1,7,1],[2,8,1]]},"acetic":{"a":[["C",-0.96,-0.083,-0.0],["C",0.483,0.301,-0.0],["O",0.933,1.434,-0.0],["O",1.299,-0.769,-0.0],["H",-1.19,-0.661,0.898],["H",-1.575,0.822,0.0],["H",-1.19,-0.661,-0.898],["H",2.199,-0.382,0.0]],"b":[[0,1,1],[1,2,2],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[3,7,1]]},"peroxide":{"a":[["O",-0.587,0.429,0.207],["O",0.587,-0.429,0.207],["H",-1.197,-0.21,-0.207],["H",1.197,0.21,-0.207]],"b":[[0,1,1],[0,2,1],[1,3,1]]},"propane":{"a":[["C",-1.257,-0.234,0.0],["C",0.0,0.62,0.0],["C",1.257,-0.234,-0.0],["H",-2.147,0.403,-0.0],["H",-1.297,-0.874,0.887],["H",-1.297,-0.874,-0.887],["H",-0.0,1.269,-0.882],["H",0.0,1.269,0.882],["H",2.147,0.403,-0.0],["H",1.297,-0.874,-0.887],["H",1.297,-0.874,0.887]],"b":[[0,1,1],[1,2,1],[0,3,1],[0,4,1],[0,5,1],[1,6,1],[1,7,1],[2,8,1],[2,9,1],[2,10,1]]},"acetone":{"a":[["C",-1.281,-0.168,0.0],["C",0.0,0.621,-0.0],["C",1.281,-0.168,0.0],["O",0.0,1.851,-0.0],["H",-1.327,-0.792,0.896],["H",-1.327,-0.792,-0.896],["H",-2.135,0.515,0.0],["H",2.135,0.515,-0.0],["H",1.327,-0.792,0.896],["H",1.327,-0.792,-0.896]],"b":[[0,1,1],[1,2,1],[1,3,2],[0,4,1],[0,5,1],[0,6,1],[2,7,1],[2,8,1],[2,9,1]]},"urea":{"a":[["N",-1.114,-0.267,0.16],["C",-0.0,0.479,0.0],["N",1.114,-0.267,-0.16],["O",-0.0,1.697,0.0],["H",-1.157,-1.107,-0.399],["H",-1.962,0.286,0.144],["H",1.962,0.286,-0.144],["H",1.157,-1.107,0.399]],"b":[[0,1,1],[1,2,1],[1,3,2],[0,4,1],[0,5,1],[2,6,1],[2,7,1]]},"sulfuric":{"a":[["O",-1.023,-0.564,0.699],["S",-0.0,0.455,0.0],["O",-0.742,1.133,-1.032],["O",0.742,1.133,1.032],["O",1.023,-0.564,-0.699],["H",-1.7,-0.797,0.03],["H",1.7,-0.797,-0.03]],"b":[[0,1,1],[1,2,2],[1,3,2],[1,4,1],[0,5,1],[4,6,1]]},"glucose":{"a":[["O",-3.321,0.295,-0.828],["C",-2.367,-0.302,0.052],["C",-0.972,-0.308,-0.595],["O",-0.522,1.034,-0.89],["C",0.352,1.601,0.072],["O",-0.297,1.679,1.329],["C",1.666,0.793,0.175],["O",2.658,1.276,-0.752],["C",1.44,-0.695,-0.13],["O",2.392,-1.509,0.575],["C",0.026,-1.114,0.256],["O",-0.14,-2.519,0.036],["H",-4.188,0.224,-0.394],["H",-2.376,0.274,0.982],["H",-2.698,-1.323,0.264],["H",-1.08,-0.789,-1.576],["H",0.583,2.622,-0.251],["H",-0.917,2.426,1.246],["H",2.103,0.918,1.172],["H",2.23,1.339,-1.627],["H",1.609,-0.909,-1.193],["H",3.271,-1.136,0.366],["H",-0.131,-0.95,1.329],["H",0.68,-2.927,0.382]],"b":[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[4,6,1],[6,7,1],[6,8,1],[8,9,1],[8,10,1],[10,11,1],[10,2,1],[0,12,1],[1,13,1],[1,14,1],[2,15,1],[4,16,1],[5,17,1],[6,18,1],[7,19,1],[8,20,1],[9,21,1],[10,22,1],[11,23,1]],"lab":["","C6","C5","","C1","","C2","","C3","","C4","","","","","","","","","","","","",""],"view":[-3.1,0.3]},"vitc":{"a":[["O",-3.302,0.595,-0.839],["C",-2.109,0.818,-0.082],["C",-1.2,-0.405,-0.21],["O",-1.983,-1.559,0.178],["C",0.06,-0.326,0.665],["O",0.806,-1.556,0.464],["C",2.053,-1.263,-0.0],["O",2.926,-2.058,-0.296],["C",2.198,0.195,-0.089],["O",3.323,0.862,-0.477],["C",1.044,0.721,0.301],["O",0.766,2.054,0.416],["H",-3.576,-0.317,-0.612],["H",-2.411,0.979,0.958],["H",-1.638,1.727,-0.463],["H",-0.941,-0.57,-1.263],["H",-1.373,-2.322,0.161],["H",-0.202,-0.283,1.729],["H",3.983,0.167,-0.684],["H",1.574,2.538,0.145]],"b":[[0,1,1],[1,2,1],[2,3,1],[2,4,1],[4,5,1],[5,6,1],[6,7,2],[6,8,1],[8,9,1],[8,10,2],[10,11,1],[10,4,1],[0,12,1],[1,13,1],[1,14,1],[2,15,1],[3,16,1],[4,17,1],[9,18,1],[11,19,1]]},"citric":{"a":[["O",-3.531,0.447,0.584],["C",-2.462,0.31,-0.222],["O",-2.582,-0.144,-1.348],["C",-1.197,0.81,0.413],["C",0.054,0.177,-0.219],["O",0.156,0.639,-1.573],["C",1.295,0.688,0.526],["C",2.563,0.036,0.05],["O",3.536,0.927,-0.222],["O",2.777,-1.16,-0.046],["C",-0.045,-1.357,-0.145],["O",-0.073,-1.831,1.117],["O",-0.129,-2.118,-1.095],["H",-4.286,0.118,0.052],["H",-1.238,0.577,1.484],["H",-1.185,1.899,0.288],["H",-0.502,0.128,-2.092],["H",1.389,1.772,0.377],["H",1.228,0.51,1.606],["H",4.287,0.377,-0.529],["H",-0.055,-2.805,0.994]],"b":[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[4,5,1],[4,6,1],[6,7,1],[7,8,1],[7,9,2],[4,10,1],[10,11,1],[10,12,2],[0,13,1],[3,14,1],[3,15,1],[5,16,1],[6,17,1],[6,18,1],[8,19,1],[11,20,1]]},"paracetamol":{"a":[["C",-3.711,0.014,0.0],["C",-2.317,0.592,-0.001],["O",-2.143,1.805,-0.03],["N",-1.344,-0.391,0.005],["C",0.055,-0.215,0.003],["C",0.686,1.031,0.006],["C",2.083,1.122,0.004],["C",2.848,-0.038,-0.0],["O",4.209,0.006,-0.002],["C",2.239,-1.285,-0.003],["C",0.845,-1.374,-0.001],["H",-3.998,-0.239,-1.024],["H",-4.41,0.753,0.402],["H",-3.764,-0.88,0.629],["H",-1.667,-1.35,0.003],["H",0.119,1.957,0.01],["H",2.546,2.104,0.006],["H",4.487,0.937,-0.001],["H",2.846,-2.186,-0.006],["H",0.39,-2.361,-0.003]],"b":[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[4,5,1],[5,6,2],[6,7,1],[7,8,1],[7,9,2],[9,10,1],[10,4,2],[0,11,1],[0,12,1],[0,13,1],[3,14,1],[5,15,1],[6,16,1],[8,17,1],[9,18,1],[10,19,1]]},"caffeine":{"a":[["C",-3.225,-0.842,-0.0],["N",-2.156,0.125,0.0],["C",-2.298,1.487,0.0],["N",-1.129,2.098,0.0],["C",-0.218,1.085,0.0],["C",-0.816,-0.138,-0.0],["C",-0.091,-1.36,-0.0],["O",-0.64,-2.458,-0.0],["N",1.294,-1.168,0.0],["C",2.147,-2.34,0.0],["C",1.95,0.081,-0.0],["O",3.183,0.149,-0.0],["N",1.149,1.223,0.0],["C",1.746,2.546,-0.0],["H",-3.138,-1.456,0.899],["H",-3.138,-1.456,-0.9],["H",-4.186,-0.322,0.0],["H",-3.262,1.979,0.0],["H",2.787,-2.314,0.888],["H",1.579,-3.274,0.0],["H",2.786,-2.314,-0.888],["H",1.419,3.085,-0.894],["H",2.838,2.5,-0.0],["H",1.419,3.085,0.894]],"b":[[0,1,1],[1,2,1],[2,3,2],[3,4,1],[4,5,2],[5,6,1],[6,7,2],[6,8,1],[8,9,1],[8,10,1],[10,11,2],[10,12,1],[12,13,1],[5,1,1],[12,4,1],[0,14,1],[0,15,1],[0,16,1],[2,17,1],[9,18,1],[9,19,1],[9,20,1],[13,21,1],[13,22,1],[13,23,1]],"lab":["","N7","C8","N9","C4","C5","C6","","N1","","C2","","N3","","","","","","","","","","",""]}};
+const EL={
+  H:{c:'#f4f4f2',l:'#ffffff',d:'#8f8f8a',r:.27,t:'#333'},
+  C:{c:'#3a3a3a',l:'#8a8a8a',d:'#0a0a0a',r:.37,t:'#fff'},
+  O:{c:'#e0313a',l:'#ff9a9f',d:'#6e0c12',r:.35,t:'#fff'},
+  N:{c:'#62aee8',l:'#c4e4ff',d:'#1f5f94',r:.36,t:'#0b2238'},
+  Cl:{c:'#3fae49',l:'#a5e6ab',d:'#134f19',r:.45,t:'#fff'},
+  S:{c:'#f2c81f',l:'#fff1a8',d:'#8a6a00',r:.45,t:'#3a2c00'},
+  P:{c:'#c7a3e6',l:'#eadcf7',d:'#6b4291',r:.42,t:'#2b1640'},
+  F:{c:'#f39a2b',l:'#ffd29a',d:'#8a4c00',r:.29,t:'#3a2000'},
+  Br:{c:'#8a4b2a',l:'#c98d6a',d:'#3d1d0c',r:.46,t:'#fff'},
+  I:{c:'#5b2a86',l:'#a77fcb',d:'#26093f',r:.48,t:'#fff'},
+  B:{c:'#5b2a86',l:'#a77fcb',d:'#26093f',r:.38,t:'#fff'}
+};
+const NAMES={H:'hydrogen',C:'carbon',O:'oxygen',N:'nitrogen',Cl:'chlorine',S:'sulfur',P:'phosphorus',F:'fluorine',Br:'bromine',I:'iodine',B:'boron'};
+const ORDER=['C','N','O','S','P','B','F','Cl','Br','I','H'];
+const M=[{"id": "water", "name": "Water", "f": "H<sub>2</sub>O", "lvl": "3 atoms · single bonds", "lede": "The molecule all life depends on, and the one you'll build most often as part of bigger reactions.", "steps": ["Take one red oxygen atom.", "Push a middle bond into each of its two holes.", "Put a white hydrogen on the end of each bond."], "check": "A wide V shape, not a straight line.", "where": "Water fills the seas, rivers and clouds, and makes up much of every living thing. It is the liquid inside our cells and blood, and it carries nutrients and waste around the body. We use it for drinking, farming, cooking, cleaning, cooling power stations and generating hydroelectric power.", "made": "Most of Earth's water has been here since the planet formed, and the water cycle moves it between sea, sky and land rather than making new water. New water molecules do form all the time, though. Your cells release water as they \"burn\" food for energy (respiration), and burning any fuel that contains hydrogen, such as gas, petrol or wood, gives off water vapour.", "props": [["Shape", "Bent"], ["At room temperature", "Liquid"], ["Melts", "0 °C"], ["Boils", "100 °C"]], "chars": "Oxygen pulls the shared electrons towards itself, so water is polar: slightly negative at the oxygen end and slightly positive at the hydrogens. Neighbouring molecules cling together through hydrogen bonds. That is why water boils at a surprisingly high temperature for such a small molecule, dissolves salt and sugar so well, and expands as it freezes, so ice floats."}, {"id": "oxygen", "name": "Oxygen", "f": "O<sub>2</sub>", "lvl": "2 atoms · double bond", "lede": "The gas in every breath you take.", "steps": ["Take two red oxygen atoms.", "Join them with one long bond.", "Join their remaining holes with a second long bond. The two bonds bow apart, and together they make a double bond."], "check": "Two grey bonds curving away from each other between the two atoms.", "where": "About a fifth of the air is oxygen. Almost all animals, and we ourselves, need it to release energy from food. Fish take it from oxygen dissolved in water. Hospitals give it to patients who struggle to breathe, and industry uses vast amounts for steelmaking and welding.", "made": "Nearly all the oxygen in the air was released by photosynthesis. Plants, algae and some bacteria use sunlight to split water, keep the hydrogen and release the oxygen. Industry makes pure oxygen by cooling air until it turns liquid and then letting the gases boil off one at a time, at their different boiling points. This is called fractional distillation.", "props": [["Shape", "Linear"], ["At room temperature", "Gas"], ["Melts", "−218.8 °C"], ["Boils", "−183.0 °C"]], "chars": "Oxygen is colourless and odourless, and things can only burn when it is present. Liquid oxygen is pale blue and is pulled towards a magnet, because the molecule has two unpaired electrons, which a simple double-bond model can't show."}, {"id": "nitrogen", "name": "Nitrogen", "f": "N<sub>2</sub>", "lvl": "2 atoms · triple bond", "lede": "Most of the air around you, and most of each breath you breathe out again unchanged.", "steps": ["Take two light-blue nitrogen atoms.", "Join them with three long bonds, one in each hole. Your kit's nitrogens have exactly three holes."], "check": "Three grey bonds, bowed outwards, between two atoms.", "where": "Nitrogen makes up about 78% of the air. Every protein and every strand of DNA contains nitrogen atoms, but plants and animals can't use nitrogen gas directly. They depend on bacteria and fertilisers to turn it into usable forms. Bags of crisps are filled with nitrogen to keep them fresh, and liquid nitrogen is used to freeze food and medical samples.", "made": "Bacteria in soil and water turn nitrogen compounds back into nitrogen gas, completing the nitrogen cycle, and volcanoes release it too. Industry separates it from liquefied air by fractional distillation, in the same plants that make pure oxygen.", "props": [["Shape", "Linear"], ["At room temperature", "Gas"], ["Melts", "−210.0 °C"], ["Boils", "−195.8 °C"]], "chars": "Nitrogen is colourless, odourless and very unreactive. Its triple bond is one of the strongest in chemistry, which is why nitrogen gas is so hard to turn into anything useful, and why ammonia-making plants need such high temperatures and pressures."}, {"id": "hcl", "name": "Hydrogen chloride", "short": "Hydrogen chloride", "f": "HCl", "lvl": "2 atoms · single bond", "lede": "Dissolve it in water and you get hydrochloric acid, which is also the acid in your stomach.", "steps": ["Take one green chlorine atom.", "Push a middle bond into its hole.", "Put a white hydrogen on the other end."], "check": "A big green ball and a small white one in a straight line.", "where": "Your stomach makes hydrochloric acid to help break down food and kill bacteria that come in with it. Industry uses it to clean rust and scale off steel (called \"pickling\"), to make plastics, and in food processing.", "made": "Cells in the stomach lining release it into the stomach. Volcanoes also give off hydrogen chloride gas. Industry makes it by burning hydrogen in chlorine, and gets much of it as a by-product of making chlorine-containing plastics.", "props": [["Shape", "Linear"], ["At room temperature", "Gas"], ["Melts", "−114.2 °C"], ["Boils", "−85.1 °C"]], "chars": "A colourless gas with a sharp, choking smell that forms misty fumes in damp air. It dissolves very readily in water, and the solution is a strong, corrosive acid. The chlorine pulls the shared electrons towards itself, so the molecule is polar."}, {"id": "co2", "name": "Carbon dioxide", "f": "CO<sub>2</sub>", "lvl": "3 atoms · two double bonds", "lede": "The fizz in fizzy drinks, the gas plants feed on, and the main greenhouse gas from burning fuels.", "steps": ["Take one black carbon atom.", "Join one red oxygen to the carbon with two long bonds.", "Join a second oxygen to the carbon's other two holes with two more long bonds.", "Gently straighten it so the three atoms sit in a line."], "check": "O=C=O in a straight line. Carbon's holes point in a tetrahedron, so the long bonds will bend to get there.", "where": "Carbon dioxide is a small but vital part of the air, about 0.04%. Plants take it in to make their food, and the gas traps heat in the atmosphere. We meet it as the bubbles in fizzy drinks and the rise in bread, in fire extinguishers, and as dry ice for keeping things very cold.", "made": "Every animal breathes it out, as a product of respiration. Burning wood, coal, gas or petrol produces it, as do volcanoes and the yeast that ferments beer and raises bread. Industry captures much of the carbon dioxide it sells from ammonia plants and fermentation, where it is a by-product.", "props": [["Shape", "Linear"], ["At room temperature", "Gas"], ["Melts", "No liquid form at normal pressure"], ["Boils", "Turns straight to gas at −78.5 °C"]], "chars": "A colourless, odourless gas, heavier than air. It dissolves a little in water to form weak carbonic acid, which gives fizzy water its tang. Solid carbon dioxide (dry ice) turns straight to gas without melting. The molecule is straight because the carbon has no lone pairs, so its two polar bonds cancel out."}, {"id": "methane", "name": "Methane", "f": "CH<sub>4</sub>", "lvl": "5 atoms · single bonds", "lede": "Natural gas, the fuel in most British gas hobs and boilers.", "steps": ["Take one black carbon atom.", "Push a middle bond into each of its four holes.", "Put a white hydrogen on the end of each bond."], "check": "It stands on any three hydrogens like a tripod, with the fourth pointing straight up.", "where": "Methane is the main ingredient of natural gas, used for heating, cooking and generating electricity. It is also a powerful greenhouse gas, released by wetlands, landfill sites, rice fields and cattle.", "made": "Microbes that live without oxygen make methane as they break down plant and animal matter, in swamps, in landfill, and in the stomachs of cows and sheep. The natural gas we burn formed underground over millions of years from buried ancient organic matter.", "props": [["Shape", "Tetrahedral"], ["At room temperature", "Gas"], ["Melts", "−182.5 °C"], ["Boils", "−161.5 °C"]], "chars": "Colourless, lighter than air, and naturally odourless. Gas companies add a smelly chemical so leaks can be noticed. It burns with a clean blue flame. Its tetrahedral shape is the pattern for almost every carbon compound."}, {"id": "ammonia", "name": "Ammonia", "f": "NH<sub>3</sub>", "lvl": "4 atoms · single bonds", "lede": "The sharp smell in some cleaning products and stale nappies, and the starting point for most of the world's fertiliser.", "steps": ["Take one light-blue nitrogen atom.", "Push a middle bond into each of its three holes.", "Put a white hydrogen on each bond."], "check": "A squat pyramid with the nitrogen on top. It is not flat.", "where": "Most ammonia is turned into fertiliser, and that fertiliser helps grow a large share of the world's food. Diluted in water it is a household cleaner, and it is also used as a refrigerant and to make plastics, explosives and medicines.", "made": "Bacteria release ammonia as they break down proteins in dead matter and waste. Bacteria in the root nodules of peas and beans make it from nitrogen in the air. Industry makes it by the Haber–Bosch process: nitrogen and hydrogen are pressed together at high pressure and temperature over an iron catalyst.", "props": [["Shape", "Trigonal pyramidal"], ["At room temperature", "Gas"], ["Melts", "−77.7 °C"], ["Boils", "−33.3 °C"]], "chars": "A colourless gas with a sharp, eye-watering smell, lighter than air. It dissolves very easily in water to give an alkaline solution. The nitrogen's lone pair (the \"missing\" fourth arm) squeezes the hydrogens slightly closer together than in methane."}, {"id": "ethene", "name": "Ethene (ethylene)", "short": "Ethene", "f": "C<sub>2</sub>H<sub>4</sub>", "lvl": "6 atoms · one double bond", "lede": "The plant hormone that ripens fruit, and the building block of polythene.", "steps": ["Take two black carbon atoms.", "Join them with two long bonds. This is the C=C double bond.", "Each carbon now has two holes left. Push a middle bond into each one.", "Put a white hydrogen on each of the four middle bonds."], "check": "All six atoms lie flat. Try to twist one end: the double bond stops it turning.", "where": "Fruit gives off ethene as it ripens, which is why one ripe banana speeds up the rest of the fruit bowl, and fruit stores use it to ripen produce on demand. Linked into long chains, it becomes polythene for bags, bottles and film, the world's most common plastic.", "made": "Plants make ethene naturally as a hormone that controls ripening, flowering and leaf fall. Industry makes it by \"steam cracking\": heating ethane or oil fractions with steam to around 800 °C, which breaks bigger molecules into small ones.", "props": [["Shape", "Flat (planar)"], ["At room temperature", "Gas"], ["Melts", "−169.2 °C"], ["Boils", "−103.7 °C"]], "chars": "A colourless, flammable gas with a faint sweet smell. The double bond makes it far more reactive than ethane: other atoms can add across it, and that is how thousands of ethene molecules join up into polythene."}, {"id": "ethanol", "name": "Ethanol", "f": "C<sub>2</sub>H<sub>5</sub>OH", "lvl": "9 atoms · single bonds", "lede": "The alcohol in drinks, and the main ingredient of most hand sanitisers.", "steps": ["Join two black carbon atoms with a middle bond.", "On the first carbon, add three middle bonds and three hydrogens. That end is CH<sub>3</sub>.", "On the second carbon, add two middle bonds and two hydrogens.", "Into the second carbon's last hole, bond a red oxygen.", "Put a hydrogen on the oxygen's free hole. That end is the –OH group."], "check": "9 atoms and 8 bonds. The backbone C–C–O–H zigzags.", "where": "Ethanol is in beer, wine and spirits. It kills germs in hand gels and wipes, dissolves the scents in perfumes, and is blended into petrol: UK E10 petrol contains up to 10%.", "made": "Yeast makes it by fermentation, turning the sugars in grapes, grain or cane into ethanol and carbon dioxide. Some industrial ethanol is made a different way, by reacting ethene with steam over an acid catalyst.", "props": [["Shape", "Tetrahedral around each carbon"], ["At room temperature", "Liquid"], ["Melts", "−114.1 °C"], ["Boils", "About 78 °C"]], "chars": "A clear, flammable liquid that mixes completely with water. Its –OH group forms hydrogen bonds, so it boils at about 78 °C, while propane, a molecule of almost the same mass, boils at −42 °C."}, {"id": "acetic", "name": "Acetic acid (ethanoic acid)", "short": "Acetic acid", "f": "CH<sub>3</sub>COOH", "lvl": "8 atoms · one double bond", "lede": "The acid that gives vinegar its sharp taste and smell.", "steps": ["Join two black carbon atoms with a middle bond.", "On the first carbon, add three middle bonds and three hydrogens. That's the CH<sub>3</sub> end.", "On the second carbon, join a red oxygen with two long bonds. That's the C=O.", "Into the second carbon's last hole, add a second oxygen with a middle bond.", "Cap that oxygen with a hydrogen. Together these make the –COOH (acid) group."], "check": "8 atoms. The COOH end is flat, and the CH<sub>3</sub> end is a tetrahedron.", "where": "Vinegar is about 4–5% acetic acid in water, used for pickling, flavouring and cleaning. Industry uses far more of it to make glues, paints, plastics and solvents.", "made": "Bacteria make it by turning the ethanol in wine, cider or beer into vinegar using oxygen from the air. Most industrial acetic acid is made from methanol and carbon monoxide over a metal catalyst.", "props": [["Shape", "Tetrahedral CH<sub>3</sub> plus a flat COOH"], ["At room temperature", "Liquid (just)"], ["Melts", "16.6 °C"], ["Boils", "118.1 °C"]], "chars": "A colourless liquid with a pungent smell. It is a weak acid, so only a small share of its molecules release their acidic hydrogen in water. Pure acetic acid freezes at 16.6 °C, so in a chilly room it forms ice-like crystals, hence the name \"glacial\" acetic acid."}, {"id": "peroxide", "name": "Hydrogen peroxide", "f": "H<sub>2</sub>O<sub>2</sub>", "lvl": "4 atoms · single bonds", "lede": "Water with an extra oxygen, found in hair dye, chlorine-free bleach and antiseptics.", "steps": ["Join two red oxygen atoms with a middle bond.", "Put a middle bond and a white hydrogen on each oxygen's free hole.", "Turn the two O–H bonds so they point in different directions, like the covers of a half-open book."], "check": "Four atoms that are not flat. Looking along the O–O bond, the two hydrogens should be roughly at right angles.", "where": "Low-strength solutions, around 3–6%, are used in hair dyes, chlorine-free bleaches, teeth whiteners and disinfectants. Industry uses far stronger solutions to bleach paper and textiles, to treat water, and even as rocket fuel.", "made": "Your own cells make tiny amounts as a by-product of respiration, and white blood cells use it against germs. It also occurs naturally at very low levels in air, rain and plants. Industry makes it with the anthraquinone process: a carrier molecule picks up hydrogen and then hands it to oxygen from the air, forming H<sub>2</sub>O<sub>2</sub>.", "props": [["Shape", "Non-planar (\"open book\")"], ["At room temperature", "Liquid"], ["Melts", "−0.43 °C"], ["Boils", "150.2 °C (estimated; it breaks down first)"]], "chars": "Pure hydrogen peroxide is a very pale blue liquid, thicker than water. Its weak O–O bond makes it unstable. It breaks down into water and oxygen, which is why it fizzes on a cut: an enzyme in blood speeds that up. It is a strong oxidiser, which makes it good for bleaching and killing microbes."}, {"id": "propane", "name": "Propane", "f": "C<sub>3</sub>H<sub>8</sub>", "lvl": "11 atoms · single bonds", "lede": "The bottled gas for barbecues, camping stoves and patio heaters.", "steps": ["Join three black carbon atoms in a chain with two middle bonds.", "On each end carbon, add three middle bonds and three hydrogens.", "On the middle carbon, add two middle bonds and two hydrogens."], "check": "11 atoms. The three carbons form a shallow V (a zigzag), not a straight line.", "where": "Propane is the main part of LPG (liquefied petroleum gas), sold in bottles for barbecues, caravans, camping stoves and homes off the gas grid. It also powers forklift trucks and some vehicles.", "made": "It formed underground over millions of years alongside oil and natural gas. Today it is separated out as a by-product of processing natural gas and refining crude oil, so it is never made for its own sake. Like methane it is odourless, so a smelly chemical is added to reveal leaks.", "props": [["Shape", "Zigzag chain, tetrahedral at each carbon"], ["At room temperature", "Gas"], ["Melts", "−187.7 °C"], ["Boils", "−42 °C"]], "chars": "A colourless, very flammable gas, heavier than air. A little pressure turns it into a liquid, so a lot of fuel fits in a small bottle. Because it boils at −42 °C, it still turns to gas in freezing weather, which is why it outperforms butane for winter camping."}, {"id": "acetone", "name": "Acetone (propanone)", "short": "Acetone", "f": "(CH<sub>3</sub>)<sub>2</sub>CO", "lvl": "10 atoms · one double bond", "lede": "The solvent in nail varnish remover.", "steps": ["Take a black carbon atom for the centre.", "Join two more carbons to it with middle bonds, one each side.", "Into the centre carbon's last two holes, attach a red oxygen with two long bonds. That's the C=O.", "On each outer carbon, add three middle bonds and three hydrogens."], "check": "10 atoms. The centre carbon, its oxygen and the two outer carbons lie in one flat triangle.", "where": "Acetone dissolves nail varnish, paint, glue and many plastics, so it is in removers, thinners and cleaning products. Industry uses large amounts to make Perspex (acrylic) and other plastics.", "made": "Your body makes small amounts when it breaks down fat, more so when you are fasting. Industry makes most of it in the cumene process, which turns benzene and propene into acetone with phenol made alongside.", "props": [["Shape", "Flat around the C=O, tetrahedral CH<sub>3</sub> ends"], ["At room temperature", "Liquid"], ["Melts", "−94.9 °C"], ["Boils", "56 °C"]], "chars": "A clear liquid with a sweetish smell. It evaporates very quickly, which is why it feels cold on the skin. It is highly flammable and mixes completely with water. The C=O group (a \"ketone\") makes it polar, so it dissolves many substances."}, {"id": "urea", "name": "Urea", "f": "CO(NH<sub>2</sub>)<sub>2</sub>", "lvl": "8 atoms · one double bond", "lede": "How your body gets rid of spare nitrogen, and the world's most used fertiliser.", "steps": ["Take one black carbon atom.", "Attach a red oxygen with two long bonds (C=O).", "Into the carbon's other two holes, attach two light-blue nitrogens with middle bonds.", "Give each nitrogen two middle bonds and two hydrogens."], "check": "8 atoms, with the carbon at the centre of a flat Y of O, N and N. The real molecule is nearly flat, so the NH<sub>2</sub> ends of your model may pucker slightly.", "where": "Urea is the main nitrogen-carrying substance in urine. More than 90% of the urea made worldwide goes into farming as fertiliser. It is also in the AdBlue that cleans diesel exhaust, in moisturising creams, and in plastics and glues.", "made": "Your liver makes it in the urea cycle by combining ammonia, which comes from broken-down proteins, with carbon dioxide. Industry does something similar in the Bosch–Meiser process, reacting ammonia and carbon dioxide at around 140–175 times atmospheric pressure. In 1828 urea became the first natural organic compound made in a laboratory from non-living starting materials.", "props": [["Shape", "Nearly flat"], ["At room temperature", "Solid"], ["Melts", "133–135 °C"], ["Boils", "Breaks down instead of boiling"]], "chars": "Urea is a white, odourless crystalline solid that dissolves very readily in water. In the soil it breaks back down into ammonia and carbon dioxide, releasing nitrogen that plants can take up."}, {"id": "sulfuric", "name": "Sulfuric acid", "f": "H<sub>2</sub>SO<sub>4</sub>", "lvl": "7 atoms · two double bonds", "lede": "The acid in car batteries, and one of the most-made chemicals in the world.", "steps": ["Take one yellow sulfur atom (6 holes).", "Attach a red oxygen using two neighbouring holes and two long bonds (S=O).", "Attach a second oxygen the same way, using two more holes.", "Into the last two holes, attach two oxygens with middle bonds.", "Put a hydrogen on each of those two oxygens (the –OH groups)."], "check": "7 atoms, with four oxygens around the sulfur. The real molecule is a tetrahedron around the sulfur, so bend the long bonds to spread the oxygens out.", "where": "Lead-acid car batteries contain dilute sulfuric acid, around a third acid by mass. Industry uses huge amounts to make fertilisers, and in metal processing, oil refining and drain cleaners. It is made in such quantities that a country's output has been used as a measure of its industrial strength.", "made": "In nature, sulfur dioxide from volcanoes and from burning coal reacts in the air to form sulfuric acid in acid rain. Industry uses the contact process: burn sulfur to sulfur dioxide, convert it to sulfur trioxide over a catalyst, then absorb that to make the acid.", "props": [["Shape", "Tetrahedral around sulfur"], ["At room temperature", "Oily liquid"], ["Melts", "10.3 °C"], ["Boils", "337 °C (starts breaking down above 300 °C)"]], "chars": "A dense, oily, colourless liquid, nearly twice as heavy as water. It is a strong acid and fiercely dehydrating: it pulls water out of sugar, leaving black carbon. Mixing it with water releases a lot of heat, so chemists always add acid to water, never water to acid."}, {"id": "glucose", "name": "Glucose", "f": "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>", "lvl": "24 atoms · single bonds · ring", "lede": "Blood sugar, the fuel your cells run on.", "steps": ["Make a ring of six atoms: one red oxygen and five black carbons, joined in a loop with middle bonds. Give the carbons labels C1 to C5, going round the ring and starting next to the oxygen, so the oxygen sits between C1 and C5.", "On C1, C2, C3 and C4, add an –OH (an oxygen plus a hydrogen) and a hydrogen to each.", "On C5, add a hydrogen and one more carbon, C6. Give C6 two hydrogens and an –OH.", "Arrange it so every –OH and C6 point outwards around the edge of the ring, with the hydrogens pointing up and down. This is β-glucose, the form shown."], "check": "24 atoms. The ring sits in a \"chair\" shape (one end up, one end down), which your tetrahedral carbons make naturally.", "where": "Glucose circulates in your blood and is the main fuel for your brain and muscles. It is sold as dextrose in sweets and sports drinks. Plants chain glucose units together to make starch (in potatoes, rice and bread) and cellulose (wood, cotton and paper), the most abundant natural material on Earth.", "made": "Plants and algae make glucose by photosynthesis, using sunlight to combine carbon dioxide and water and releasing oxygen. That makes it the starting point of nearly every food chain. Industry makes it by breaking down starch from maize or wheat with enzymes.", "props": [["Shape", "Six-membered ring in a \"chair\" shape"], ["At room temperature", "Solid"], ["Melts", "146 °C (α form) or 150 °C (β form)"], ["Boils", "Breaks down (caramelises) instead"]], "chars": "Glucose forms white, sweet-tasting crystals that dissolve very easily in water. Its five –OH groups are why it dissolves so well. In water, most glucose molecules exist as the ring you are building, flipping now and then through an open-chain form."}, {"id": "vitc", "name": "Vitamin C (ascorbic acid)", "short": "Vitamin C", "f": "C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>", "lvl": "20 atoms · two double bonds · ring", "lede": "The vitamin in oranges, peppers and kiwi fruit.", "steps": ["Make a five-membered ring of four black carbons and one red oxygen, joined with middle bonds, except where the next steps say long bonds.", "On the ring carbon next to the oxygen, attach a second oxygen with two long bonds (C=O).", "Join the next two ring carbons with a double bond: use two long bonds instead of a middle bond. Give each of them an –OH group.", "On the last ring carbon, add a hydrogen and a two-carbon tail: a CH(OH) carbon, then a CH<sub>2</sub>OH carbon."], "check": "20 atoms. The ring is flat, and the tail hangs off one side.", "where": "Fresh fruit and vegetables supply it, especially citrus fruit, peppers, kiwis and broccoli. We need it to make collagen for skin, gums and blood vessels, and a lack of it causes scurvy, the old sailors' disease. It is also added to food as an antioxidant (E300) to stop browning.", "made": "Most plants and many animals make vitamin C from glucose, but humans can't, so we must eat it. Industry also starts from glucose: the old Reichstein process combined chemical steps with bacteria, and most supply now uses a two-step fermentation.", "props": [["Shape", "Flat five-membered ring with a side chain"], ["At room temperature", "Solid"], ["Melts", "About 190 °C, breaking down as it melts"], ["Boils", "Breaks down instead"]], "chars": "A white to pale yellow solid with a sour taste that dissolves well in water. It reacts easily with oxygen, which is what makes it an antioxidant. The same reaction means it breaks down with heat, light and air, so cooking and storage reduce the vitamin C in food."}, {"id": "citric", "name": "Citric acid", "f": "C<sub>6</sub>H<sub>8</sub>O<sub>7</sub>", "lvl": "21 atoms · three double bonds", "lede": "The sour taste of lemons and limes.", "steps": ["Take a black carbon for the centre. Give it an –OH group (an oxygen plus a hydrogen).", "Attach a –COOH group to the centre carbon: a carbon with one oxygen on two long bonds and an –OH on a middle bond.", "Into the centre carbon's last two holes, attach a CH<sub>2</sub> carbon on each side (a carbon with two hydrogens).", "Finish each CH<sub>2</sub> arm with another –COOH group."], "check": "21 atoms, with three –COOH acid groups, two at the arm ends and one on the centre carbon.", "where": "Lemons and limes are rich in it. It gives the tang to fizzy drinks, sweets and jams, and is added to food as E330. Because it dissolves limescale, it is the active ingredient in many kettle descalers and bathroom cleaners.", "made": "Nearly every oxygen-breathing cell makes citric acid as part of the citric acid (Krebs) cycle, the chemistry that releases energy from food. Industry once squeezed it from Italian lemons, but now ferments sugar, from molasses or maize starch, using the mould Aspergillus niger.", "props": [["Shape", "Branched chain, tetrahedral carbons"], ["At room temperature", "Solid"], ["Melts", "About 153 °C"], ["Boils", "Breaks down from about 175 °C"]], "chars": "A white crystalline solid with a sharp sour taste that dissolves very readily in water. It has three acid groups, so each molecule can release up to three hydrogens. It also grips metal ions such as calcium, which is how it lifts limescale."}, {"id": "paracetamol", "name": "Paracetamol", "f": "C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub>", "lvl": "20 atoms · benzene ring", "lede": "The everyday painkiller in your medicine cabinet.", "steps": ["Make a ring of six black carbons. Alternate around the ring: a double bond (two long bonds), then a middle bond, three times over.", "Put a hydrogen on four of the ring carbons, leaving two opposite each other free.", "On one free ring carbon, attach an –OH group.", "On the opposite ring carbon, attach a light-blue nitrogen with a middle bond, and give the nitrogen a hydrogen.", "Into the nitrogen's last hole, attach a carbon. On that carbon, attach an oxygen with two long bonds (C=O) and a CH<sub>3</sub> group."], "check": "20 atoms. The ring is flat, with the –OH and the NH–CO–CH<sub>3</sub> arm sticking out from opposite sides.", "where": "It is one of the most widely used medicines in the world for pain and fever (called acetaminophen in the USA). Taking more than the label dose can seriously damage the liver, so always follow the pack instructions.", "made": "Paracetamol isn't found in nature; it is made in factories. The final step joins 4-aminophenol (a benzene ring carrying –OH and –NH<sub>2</sub>) to an acetyl group from acetic anhydride, which is made from the same acetic acid as card 10. Many school chemistry labs carry out the same reaction on a small scale.", "props": [["Shape", "Flat ring with a side arm"], ["At room temperature", "Solid"], ["Melts", "About 169 °C"], ["Boils", "Breaks down before boiling"]], "chars": "A white, odourless, bitter-tasting crystalline powder. Only a little dissolves in cold water (about 14 g per litre). The flat ring and the –OH group make it a \"phenol\", the same family as some antiseptics."}, {"id": "caffeine", "name": "Caffeine", "f": "C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>", "lvl": "24 atoms · two fused rings", "lede": "The stimulant in coffee, tea, cola and chocolate. It uses all four of your nitrogens.", "steps": ["Make a ring of six atoms, joining them in this order: nitrogen N1, carbon C2, nitrogen N3, carbon C4, carbon C5, carbon C6, then back to N1. Use middle bonds, except between C4 and C5, which is a double bond (two long bonds).", "Put an oxygen on C2 and another on C6, each with two long bonds.", "Build a five-sided ring onto the C4–C5 edge. Starting from C5, add nitrogen N7, then carbon C8, then nitrogen N9, and join N9 back to C4. Use middle bonds, except between C8 and N9, which takes two long bonds.", "Put a hydrogen on C8.", "Make three methyl groups (a carbon with three hydrogens) and attach one each to N1, N3 and N7."], "check": "24 atoms: two flat rings sharing an edge, with three CH<sub>3</sub> groups sticking out. Let the long bonds bend to close the rings.", "where": "Caffeine is in coffee, tea, cola, energy drinks and chocolate, and is probably the world's most widely used stimulant. It blocks the brain's \"time to rest\" signal, which is why it helps you feel alert.", "made": "Coffee, tea, cacao and guarana plants make it from building blocks related to DNA, adding three methyl (CH<sub>3</sub>) groups one at a time. For the plant it is a natural pesticide that deters insects. Tea leaves contain about 2–5% caffeine by dry weight and coffee beans 1–2%. The caffeine added to drinks comes from decaffeinating coffee, often using pressurised carbon dioxide, or from synthesis.", "props": [["Shape", "Flat double ring with three CH<sub>3</sub> groups"], ["At room temperature", "Solid"], ["Melts", "About 235 °C"], ["Boils", "Turns straight to gas from about 178 °C"]], "chars": "Caffeine forms white, odourless needle-shaped crystals with a bitter taste. It dissolves only moderately in cold water but much better in hot water, which is why hot brewing extracts it so well."}];
+
+const ball=e=>`<i class="ball" style="background:radial-gradient(circle at 35% 30%,${EL[e].l},${EL[e].c} 55%,${EL[e].d})"></i>`;
+const parts=g=>{
+  const n={};g.a.forEach(a=>n[a[0]]=(n[a[0]]||0)+1);
+  const mid=g.b.filter(b=>b[2]===1).length,lng=g.b.reduce((s,b)=>s+(b[2]>1?b[2]:0),0);
+  let h=ORDER.filter(e=>n[e]).map(e=>`<li>${ball(e)}<b>${n[e]}×</b> ${NAMES[e]}</li>`).join('');
+  if(mid)h+=`<li><i class="stick"></i><b>${mid}×</b> middle bond${mid>1?'s':''}</li>`;
+  if(lng)h+=`<li><i class="stick long"></i><b>${lng}×</b> long bonds</li>`;
+  return h;
+};
+document.getElementById('idx').innerHTML='<span class="g">Start here</span><a href="#why-atoms-join">Why atoms join together</a><span class="g">Starter set</span>'+M.map((m,i)=>(i===10?'<span class="g">Everyday substances</span>':'')+`<a href="#${m.id}">${m.short||m.name} <small>${m.f}</small></a>`).join('')+'<span class="g">Explore</span><a href="#periodic-table">Periodic table</a><a href="#coming-next">More molecules coming</a>';
+document.getElementById('cards').innerHTML=M.map((m,i)=>`
+<section class="band card" id="${m.id}"><div class="wrap grid">
+  <div class="head"><h2>${m.name}</h2><span class="fm">${m.f}</span><span class="lvl">${i+1} of 20 · ${m.lvl}</span></div>
+  <p class="lede">${m.lede}</p>
+  <div>
+    <div class="fig"><canvas data-id="${m.id}"${GEO[m.id].lab?' data-lab="1"':''} aria-label="3D ball-and-stick model of ${m.name}. Drag to rotate." role="img"></canvas><span class="hint">Drag to turn</span></div>
+    <h3>You need</h3><ul class="parts">${parts(GEO[m.id])}</ul>
+    <h3>Build it</h3>${GEO[m.id].lab?'<p class="labnote"><b>Atom labels:</b> In labels like N1 or C4, the letter is the type of atom (N = nitrogen, C = carbon) and the number is its position, counting round the molecule. Chemists use these same numbers. The same labels are on the 3D model.</p>':''}<ol class="steps">${m.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <div class="check"><b>Check:</b> ${m.check}</div>
+  </div>
+  <div>
+    <div class="sec"><h3>Where you find it and why it matters</h3><p>${m.where}</p></div>
+    <div class="sec"><h3>How it's made</h3><p>${m.made}</p></div>
+    <div class="sec"><h3>Properties and characteristics</h3>
+      <table><tbody>${m.props.map(p=>`<tr><th>${p[0]}</th><td>${p[1]}</td></tr>`).join('')}</tbody></table>
+      <p>${m.chars}</p></div>
+  </div>
+</div></section>`).join('');
+
+
+const PT_NAMES='Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson'.split(' ');
+const PT_SYM='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+const PT_MASS=["1.0", "4.0", "6.9", "9.0", "10.8", "12.0", "14.0", "16.0", "19.0", "20.2", "23.0", "24.3", "27.0", "28.1", "31.0", "32.1", "35.5", "40.0", "39.1", "40.1", "45.0", "47.9", "50.9", "52.0", "54.9", "55.8", "58.9", "58.7", "63.5", "65.4", "69.7", "72.6", "74.9", "79.0", "79.9", "83.8", "85.5", "87.6", "88.9", "91.2", "92.9", "96.0", "[97]", "101.1", "102.9", "106.4", "107.9", "112.4", "114.8", "118.7", "121.8", "127.6", "126.9", "131.3", "132.9", "137.3", "138.9", "140.1", "140.9", "144.2", "[145]", "150.4", "152.0", "157.2", "158.9", "162.5", "164.9", "167.3", "168.9", "173.0", "175.0", "178.5", "180.9", "183.8", "186.2", "190.2", "192.2", "195.1", "197.0", "200.6", "204.4", "207.2", "209.0", "[209]", "[210]", "[222]", "[223]", "[226]", "[227]", "232.0", "231.0", "238.0", "[237]", "[244]", "[243]", "[247]", "[247]", "[251]", "[252]", "[257]", "[258]", "[259]", "[262]", "[267]", "[268]", "[267]", "[270]", "[269]", "[276]", "[281]", "[282]", "[285]", "[285]", "[289]", "[286]", "[291]", "[294]", "[295]"];
+// kit pieces, from the kit's parts card
+const KIT={
+ H:{col:'White',c:'#f4f4f2',t:'#333',holes:1,qty:30},
+ C:{col:'Black',c:'#3a3a3a',t:'#fff',holes:4,qty:15},
+ O:{col:'Red',c:'#e0313a',t:'#fff',holes:2,qty:10},
+ N:{col:'Light blue',c:'#62aee8',t:'#0b2238',holes:3,qty:4},
+ P:{col:'Light purple',c:'#c7a3e6',t:'#2b1640',holes:5,qty:5},
+ S:{col:'Yellow',c:'#f2c81f',t:'#3a2c00',holes:6,qty:4},
+ F:{col:'Orange',c:'#f39a2b',t:'#3a2000',holes:1,qty:2},
+ Cl:{col:'Green',c:'#3fae49',t:'#fff',holes:1,qty:8},
+ Br:{col:'Brown',c:'#8a4b2a',t:'#fff',holes:5,qty:2},
+ I:{col:'Deep purple',c:'#5b2a86',t:'#fff',holes:5,qty:2},
+ B:{col:'Deep purple',c:'#5b2a86',t:'#fff',holes:5,qty:2}
+};
+const USED={};
+for(const m of M){for(const a of GEO[m.id].a){(USED[a[0]]=USED[a[0]]||new Set()).add(m.id)}}
+const pos=z=>{ // [row, col] on an 18-column grid; rows 9-10 hold the f-block
+ if(z===1)return[1,1];if(z===2)return[1,18];
+ if(z<=18){const p=z<=10?2:3,o=z-(p===2?2:10);return[p,o<=2?o:o+10]}
+ if(z<=54){const p=z<=36?4:5,o=z-(p===4?18:36);return[p,o]}
+ const p=z<=86?6:7,b=p===6?54:86,o=z-b;
+ if(o<=2)return[p,o];if(o<=17)return[p+3,o+1];return[p,o-14];
+};
+document.getElementById('ptg').innerHTML=PT_SYM.map((s,i)=>{const z=i+1,[r,c]=pos(z),k=KIT[s],u=USED[s];
+ const st=`grid-row:${r>7?r+1:r};grid-column:${c}`+(k?`;--kc:${k.c};--kt:${k.t}`:'');
+ return `<button type="button" class="el${k?' kit':''}${u?' used':''}" data-s="${s}" style="${st}" aria-label="${PT_NAMES[i]}, ${z}${k?', in your kit':''}"><i>${z}</i><b>${s}</b><em${PT_NAMES[i].length>10?' class="ln"':''}>${PT_NAMES[i]}</em><u>${PT_MASS[i]}</u></button>`}).join('')
+ +'<div class="el ph" style="grid-row:6;grid-column:3">57–71*</div><div class="el ph" style="grid-row:7;grid-column:3">89–103*</div><div class="gap" style="grid-row:8"></div>';
+const seen=new Set();
+document.getElementById('ptkey').innerHTML=Object.entries(KIT).filter(([s,k])=>!seen.has(k.c)&&seen.add(k.c)).map(([s,k])=>`<span><i class="sw" style="background:${k.c}"></i>${Object.keys(KIT).filter(x=>KIT[x].c===k.c).join(' & ')} · ${k.col.toLowerCase()}</span>`).join('')
+ +'<span><i class="sw" style="background:#b8bcc2"></i>Metal · silver grey (stands in for any metal atom)</span><span><i class="dot"></i>used in the 20 cards</span>';
+const ptd=document.getElementById('ptd');
+function showEl(s){
+ const i=PT_SYM.indexOf(s),k=KIT[s],u=USED[s];
+ for(const b of document.querySelectorAll('.el[data-s]'))b.setAttribute('aria-pressed',b.dataset.s===s?'true':'false');
+ const box=`<div class="big" style="${k?`background:${k.c};color:${k.t};border-color:rgba(0,0,0,.25)`:''}"><i>${i+1}</i><b>${s}</b><i>${PT_MASS[i]}</i></div>`;
+ const z=i+1;let sh='';if(z<=20){let r=z,c=[2,8,8,2];const a=[];for(const n of c){if(r<=0)break;a.push(Math.min(n,r));r-=n}sh=`<dt>Electron shells</dt><dd>${a.join(', ')}</dd>`}
+ let h=`<h3>${PT_NAMES[i]}</h3><dl><dt>Atomic number</dt><dd>${z}</dd><dt>Atomic mass</dt><dd>${PT_MASS[i]}</dd><dt>Protons</dt><dd>${z}</dd><dt>Electrons</dt><dd>${z}</dd>${sh}</dl><p>The atomic mass mostly comes from the protons and neutrons in the middle of the atom. Electrons are so light they hardly count.</p>`;
+ if(k){h+=`<p>In your kit: ${k.qty} ${k.col.toLowerCase()} atom${k.qty>1?'s':''}.</p><dl><dt>Holes</dt><dd>${k.holes}</dd></dl>`;
+  h+=u?`<p>Used in ${u.size} of the 20 cards:</p><ul>${M.filter(m=>u.has(m.id)).map(m=>`<li><a href="#${m.id}">${m.short||m.name}</a></li>`).join('')}</ul>`:'<p>Not used in the 20 cards yet. Molecules using it will come in a future version.</p>';}
+ else h+=`<p>This element isn't in your kit.</p>`;
+ ptd.innerHTML=box+`<div>${h}</div>`;
+}
+document.getElementById('ptg').addEventListener('click',e=>{const b=e.target.closest('.el[data-s]');if(b)showEl(b.dataset.s)});
+showEl('C');
+{const w=document.querySelector('.ptwrap');const go=()=>{if(w.scrollWidth>w.clientWidth+4)w.scrollLeft=w.scrollWidth};requestAnimationFrame(go);}
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let views=[];
+const io=new IntersectionObserver(es=>{for(const e of es){const v=views.find(v=>v.cv===e.target);if(v){v.on=e.isIntersecting;if(v.on)draw(v)}}},{rootMargin:'100px'});
+const ro=new ResizeObserver(()=>views.forEach(v=>v.on&&draw(v)));
+function addView(cv){
+  const g=GEO[cv.dataset.id];if(!g)return;
+  const at=g.a.map(a=>({e:a[0],x:a[1],y:a[2],z:a[3]}));
+  const ext=Math.max(...at.map(a=>Math.hypot(a.x,a.y,a.z)+EL[a.e].r),.9);
+  const stat='static' in cv.dataset;
+  const v={cv,b:g.b,at,ext,lab:'lab' in cv.dataset?g.lab:null,yaw:g.view?g.view[0]:.45,pitch:g.view?g.view[1]:.3,on:false,drag:false,idle:0,spin:!stat};
+  views.push(v);io.observe(cv);ro.observe(cv);draw(v);
+  if(stat)return;
+  let px=0,py=0;
+  cv.addEventListener('pointerdown',e=>{v.drag=true;px=e.clientX;py=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!v.drag)return;v.yaw+=(e.clientX-px)*.012;if(e.pointerType==='mouse')v.pitch=Math.max(-1.4,Math.min(1.4,v.pitch+(e.clientY-py)*.012));px=e.clientX;py=e.clientY;v.idle=performance.now();draw(v)});
+  const up=()=>{v.drag=false;v.idle=performance.now()};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+}
+function prune(){views=views.filter(v=>{if(v.cv.isConnected)return true;io.unobserve(v.cv);ro.unobserve(v.cv);return false})}
+function addViews(root){root.querySelectorAll('canvas[data-id]').forEach(addView)}
+
+function draw(v){
+  const cv=v.cv,W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+  const dpr=Math.min(devicePixelRatio||1,2);
+  if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const s=Math.min(W/(2*v.ext),H/(2*v.ext),Math.min(W,H)/2.6)*.86,cy=Math.cos(v.yaw),sy=Math.sin(v.yaw),cp=Math.cos(v.pitch),sp=Math.sin(v.pitch);
+  const P=v.at.map((a,i)=>{const x1=a.x*cy+a.z*sy,z1=-a.x*sy+a.z*cy,y2=a.y*cp-z1*sp,z2=a.y*sp+z1*cp,k=6/(6+z2);return{i,e:a.e,X:W/2+x1*s*k,Y:H/2-y2*s*k,z:z2,k}});
+  const items=[];
+  v.b.forEach(b=>items.push({t:'b',b,z:(P[b[0]].z+P[b[1]].z)/2+.01}));
+  P.forEach(p=>items.push({t:'a',p,z:p.z}));
+  items.sort((a,b)=>b.z-a.z);
+  const lw=Math.max(2,.085*s);
+  for(const it of items){
+    if(it.t==='b'){
+      let A=P[it.b[0]],B=P[it.b[1]];const o=it.b[2],dx=B.X-A.X,dy=B.Y-A.Y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,gap=.15*s,ra=EL[A.e].r*s*A.k*.8,rb=EL[B.e].r*s*B.k*.8;A={X:A.X+dx/L*ra,Y:A.Y+dy/L*ra};B={X:B.X-dx/L*rb,Y:B.Y-dy/L*rb};
+      const offs=o===1?[0]:o===2?[-1,1]:[-1.3,0,1.3];
+      const cols=o===1?['#8d8d86','#ecece7']:['#5f5f59','#a3a39c'];
+      for(const f of offs){
+        const e0=f*gap*.35,mid=f*gap*1.1;
+        const ax=A.X+nx*e0,ay=A.Y+ny*e0,bx=B.X+nx*e0,by=B.Y+ny*e0,qx=(A.X+B.X)/2+nx*mid,qy=(A.Y+B.Y)/2+ny*mid;
+        for(const [w,c] of [[lw+2,cols[0]],[lw,cols[1]]]){g.beginPath();g.moveTo(ax,ay);g.quadraticCurveTo(qx,qy,bx,by);g.lineWidth=w*(o>1?.8:1);g.strokeStyle=c;g.lineCap='round';g.stroke()}
+      }
+    }else{
+      const p=it.p,E=EL[p.e],r=E.r*s*p.k;
+      const gr=g.createRadialGradient(p.X-r*.35,p.Y-r*.4,r*.08,p.X,p.Y,r);
+      gr.addColorStop(0,E.l);gr.addColorStop(.5,E.c);gr.addColorStop(1,E.d);
+      g.beginPath();g.arc(p.X,p.Y,r,0,Math.PI*2);g.fillStyle=gr;g.fill();
+      const lab=(v.lab&&v.lab[p.i])||p.e;
+      if(r>10&&v.spin){g.fillStyle=E.t;g.font=`600 ${Math.round(Math.min(20,r*(lab.length>2?.5:lab.length>1?.6:.72)))}px Lexend,system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(lab,p.X,p.Y+1)}
+    }
+  }
+}
+
+addViews(document.getElementById('cards'));
+
+let last=performance.now();
+function tick(t){
+  const dt=Math.min(50,t-last);last=t;
+  if(!RM)for(const v of views)if(v.spin&&v.on&&!v.drag&&t-v.idle>1800){v.yaw+=dt*.0004;draw(v)}
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
